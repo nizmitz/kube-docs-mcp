@@ -16,13 +16,13 @@ name = "kube-docs-mcp"
 path = "src/main.rs"
 
 [dependencies]
-rmcp = { version = "=3.7.0", default-features = false, features = ["server", "macros", "schemars", "transport-io", "transport-streamable-http-server"] }
+rmcp = { version = "=3.12.1", default-features = false, features = ["server", "macros", "schemars", "transport-io", "transport-streamable-http-server"] }
 axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio", "query"] }
 tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "signal", "io-std", "fs", "time", "sync"] }
 tokio-util = "0.7"
 tower = { version = "=0.5.3", features = ["timeout", "limit"] }
 tower-http = { version = "=0.7.1", features = ["trace", "limit", "timeout"] }
-rusqlite = { version = "=0.40.2", features = ["bundled"] }
+rusqlite = { version = "=0.41.0", features = ["bundled"] }
 jsonschema = { version = "=0.56.0", default-features = false }
 serde-saphyr = { version = "=1.2.0", default-features = false, features = ["deserialize"] }
 rust-embed = { version = "=8.13.0", features = ["include-exclude"] }
