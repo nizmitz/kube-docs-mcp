@@ -41,6 +41,7 @@ jobs:
       - run: npm ci
         working-directory: web
       - run: uv run --project ingest pre-commit run --all-files
+        env: { SKIP: no-commit-to-branch }
 
   python-tests:
     runs-on: ubuntu-latest
