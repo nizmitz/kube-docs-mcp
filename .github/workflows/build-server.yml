@@ -18,7 +18,7 @@ jobs:
         with: { persist-credentials: false }
       # No dependency cache here: this workflow publishes a release artifact from a
       # push/tag trigger, and a poisoned cache would ship straight to users (zizmor: cache-poisoning).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: "22" }
       - run: npm ci && npm run build
         working-directory: web
@@ -51,7 +51,7 @@ jobs:
           sbom: true
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with: { image-ref: "${{ env.IMAGE }}@${{ steps.build.outputs.digest }}", severity: "HIGH,CRITICAL", exit-code: "1", format: sarif, output: trivy-image.sarif }
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: always()
         with: { sarif_file: trivy-image.sarif }
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
